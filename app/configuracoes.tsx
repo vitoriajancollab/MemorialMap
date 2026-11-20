@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function Configuracoes() {
-  const { tamanhoFonte, alterarTamanhoFonte } = useFonte();
 
   return (
     <ScrollView
