@@ -170,7 +170,7 @@ export default function MenuLateral({
           {/* POLÍTICA DE PRIVACIDADE */}
           <Pressable
             style={styles.opcaoMenu}
-            onPress={fecharMenu}
+            onPress={() => {fecharMenu(); router.push('/politica-privacidade')}}
           >
             <Text style={styles.iconeOpcao}>
               🛡️
@@ -180,6 +180,20 @@ export default function MenuLateral({
               Política de Privacidade
             </Text>
           </Pressable>
+
+         {/* ÁREA DO ADMIN */}
+<Pressable
+  style={styles.opcaoMenu}
+  onPress={() => {fecharMenu(); router.push('/login-admin')}}
+>
+  <Text style={styles.iconeOpcao}>
+    ⚙️
+  </Text>
+
+  <Text style={styles.textoOpcao}>
+    Área do Administrador
+  </Text>
+</Pressable>
 
           {/* LINHA */}
           <View style={styles.linha} />
@@ -316,10 +330,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginBottom: 6,
   },
+  botaoAdmin: {
+    width: '100%',
+    padding: 12,
+    backgroundColor: 'rgba(255,255,255,0.7)',
+  },
+
+  textoAdmin: {
+    color: '#243B53',
+    fontSize: 15,
+    fontWeight: 'bold',
+    flexDirection:'row',
+  },
 
   iconeOpcao: {
     width: 38,
     fontSize: 21,
+    textAlign:'center',
   },
 
   textoOpcao: {
@@ -328,6 +355,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#243B53',
   },
+
 
   linha: {
     height: 1,

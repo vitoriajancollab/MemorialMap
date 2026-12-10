@@ -1,31 +1,35 @@
-import { router } from 'expo-router';
-import {Animated,  ImageBackground, Pressable, StyleSheet, Text, View,} from 'react-native';
-import { useEffect, useRef } from 'react';
 
+import { router } from 'expo-router';
+import { Animated, ImageBackground, Pressable,StyleSheet,Text,View,} from 'react-native';
+import { useEffect, useRef, useState } from 'react';
 
 export default function BoasVindas() {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(40)).current;
 
+  const [mostrarBoasVindas, setMostrarBoasVindas] = useState(false);
+
   useEffect(() => {
     const timer = setTimeout(() => {
+      setMostrarBoasVindas(true);
+
       Animated.parallel([
         Animated.timing(fadeAnim, {
           toValue: 1,
-          duration: 800,
+          duration: 1000,
           useNativeDriver: true,
         }),
 
         Animated.timing(slideAnim, {
           toValue: 0,
-          duration: 800,
+          duration: 1000,
           useNativeDriver: true,
         }),
       ]).start();
-    }, 600);
+    }, 5000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [fadeAnim, slideAnim]);
 
   return (
     <ImageBackground
@@ -33,57 +37,65 @@ export default function BoasVindas() {
       style={styles.background}
       resizeMode="cover"
     >
-      <View style={styles.overlay}>
+      <View
+        style={[
+          styles.overlay,
+          !mostrarBoasVindas && styles.overlayInicial,
+        ]}
+      >
+        {mostrarBoasVindas && (
+          <>
+            {/* CONTEÚDO PRINCIPAL */}
 
-        {/* CONTEÚDO PRINCIPAL */}
-        <Animated.View
-          style={[
-            styles.conteudo,
-            {
-              opacity: fadeAnim,
-              transform: [{ translateY: slideAnim }],
-            },
-          ]}
-        >
-          <Text style={styles.icone}>
-            🕊️
-          </Text>
+            <Animated.View
+              style={[
+                styles.conteudo,
+                {
+                  opacity: fadeAnim,
+                  transform: [{ translateY: slideAnim }],
+                },
+              ]}
+            >
+              <Text style={styles.icone}>
+                🕊️
+              </Text>
 
-          <Text style={styles.titulo}>
-            MEMORIAL MAP
-          </Text>
+              <Text style={styles.titulo}>
+                MEMORIAL MAP
+              </Text>
 
-          <Text style={styles.subtitulo}>
-            Encontre, lembre e homenageie.
-          </Text>
+              <Text style={styles.subtitulo}>
+                Encontre, lembre e homenageie.
+              </Text>
 
-          <Text style={styles.mensagem}>
-            Um espaço criado para ajudar você
-            a encontrar e localizar pessoas
-            que fazem parte da sua história.
-          </Text>
+              <Text style={styles.mensagem}>
+                Um espaço criado para ajudar você
+                a encontrar e localizar pessoas
+                que fazem parte da sua história.
+              </Text>
 
-          <Pressable
-            style={({ pressed }) => [
-              styles.botaoEntrar,
-              pressed && styles.botaoPressionado,
-            ]}
-            onPress={() => router.navigate('/escolha-email')}
-          >
-            <Text style={styles.textoBotao}>
-              ENTRAR
+              <Pressable
+                style={({ pressed }) => [
+                  styles.botaoEntrar,
+                  pressed && styles.botaoPressionado,
+                ]}
+                onPress={() => router.navigate('/escolha-email')}
+              >
+                <Text style={styles.textoBotao}>
+                  ENTRAR
+                </Text>
+
+                <Text style={styles.seta}>
+                  →
+                </Text>
+              </Pressable>
+            </Animated.View>
+
+            <Text style={styles.rodape}>
+              Memorial Map
             </Text>
-
-            <Text style={styles.seta}>
-              →
-            </Text>
-          </Pressable>
-        </Animated.View>
-
-        <Text style={styles.rodape}>
-          Memorial Map
-        </Text>
-
+          </>
+        )}
       </View>
     </ImageBackground>
   );
@@ -103,6 +115,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 25,
+  },
+
+  overlayInicial: {
+    backgroundColor: 'transparent',
   },
 
   //* CONTEÚDO *//

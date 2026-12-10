@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {Pressable,ScrollView,StyleSheet,Text,TextInput,View,} from 'react-native';
 import { API_URL } from '../constants/Api';
+import * as ImagePicker from 'expo-image-picker';
+import { Image } from 'react-native';
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
@@ -20,6 +22,7 @@ export default function Cadastro() {
   const [tituloAviso, setTituloAviso] = useState('');
   const [mensagemAviso, setMensagemAviso] = useState('');
   const [iconeAviso, setIconeAviso] = useState('🔔');
+  const [fotoTumulo, setFotoTumulo] = useState<string | null>(null);
 
   function mostrarMensagem(
   titulo: string,
@@ -32,6 +35,18 @@ export default function Cadastro() {
   setMostrarAviso(true);
 }
 
+async function escolherFoto() {
+  const resultado = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    allowsEditing: true,
+    aspect: [4, 3],
+    quality: 0.7,
+  });
+
+  if (!resultado.canceled) {
+    setFotoTumulo(resultado.assets[0].uri);
+  }
+}
   async function carregarFalecidos() {
     try {
       const resposta = await fetch(`${API_URL}/falecidos`);
@@ -414,7 +429,23 @@ mostrarMensagem(
               {campo(falecido, 'Lote') ||
                 'Não informado'}
             </Text>
+             
+             <Pressable
+  style={styles.botaoFoto}
+  onPress={escolherFoto}
+>
+  <Text style={styles.textoBotaoFoto}>
+    📷 Adicionar foto do túmulo
+  </Text>
+</Pressable>
 
+{fotoTumulo && (
+  <Image
+    source={{ uri: fotoTumulo }}
+    style={styles.imagemTumulo}
+    resizeMode="cover"
+  />
+)}
             <Pressable
               style={styles.botaoEditar}
               onPress={() =>
@@ -619,6 +650,28 @@ textoBotaoAviso: {
   color: '#fff',
   fontSize: 15,
   fontWeight: 'bold',
+},
+
+botaoFoto: {
+  backgroundColor: '#294f7d',
+  padding: 15,
+  borderRadius: 10,
+  alignItems: 'center',
+  marginTop: 10,
+  marginBottom: 15,
+},
+
+textoBotaoFoto: {
+  color: '#ffffff',
+  fontSize: 16,
+  fontWeight: 'bold',
+},
+
+imagemTumulo: {
+  width: '100%',
+  height: 220,
+  borderRadius: 12,
+  marginBottom: 20,
 },
 
 });

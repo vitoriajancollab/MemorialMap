@@ -168,15 +168,7 @@ export default function Index() {
                 🔎 Pesquisar
               </Text>
             </Pressable>
-
-            <Pressable
-              style={styles.botaoAdmin}
-              onPress={() => router.push('/admin')}
-            >
-              <Text style={styles.textoAdmin}>
-                ⚙️ Área do Administrador
-              </Text>
-            </Pressable>
+          
           </View>
 
           {/* Aviso personalizado */}
@@ -373,21 +365,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
-  botaoAdmin: {
-    width: '100%',
-    padding: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#294f7d',
-    backgroundColor: 'rgba(255,255,255,0.7)',
-    alignItems: 'center',
-  },
-
-  textoAdmin: {
-    color: '#4a6fa5',
-    fontSize: 15,
-    fontWeight: 'bold',
-  },
 
   caixaAviso: {
     width: '88%',
