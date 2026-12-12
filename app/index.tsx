@@ -1,6 +1,13 @@
 
-import { router } from 'expo-router';
-import { Animated, ImageBackground, Pressable,StyleSheet,Text,View,} from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import {
+  Animated,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 
 export default function BoasVindas() {
@@ -9,7 +16,16 @@ export default function BoasVindas() {
 
   const [mostrarBoasVindas, setMostrarBoasVindas] = useState(false);
 
+  // Recebe o pedido de reiniciar vindo do menu
+  const { reiniciar } = useLocalSearchParams();
+
   useEffect(() => {
+    // Reinicia a animação e esconde o conteúdo
+    setMostrarBoasVindas(false);
+    fadeAnim.setValue(0);
+    slideAnim.setValue(40);
+
+    // Aguarda 8 segundos mostrando somente a imagem
     const timer = setTimeout(() => {
       setMostrarBoasVindas(true);
 
@@ -29,7 +45,7 @@ export default function BoasVindas() {
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [fadeAnim, slideAnim]);
+  }, [reiniciar, fadeAnim, slideAnim]);
 
   return (
     <ImageBackground
@@ -45,8 +61,6 @@ export default function BoasVindas() {
       >
         {mostrarBoasVindas && (
           <>
-            {/* CONTEÚDO PRINCIPAL */}
-
             <Animated.View
               style={[
                 styles.conteudo,
@@ -120,8 +134,6 @@ const styles = StyleSheet.create({
   overlayInicial: {
     backgroundColor: 'transparent',
   },
-
-  //* CONTEÚDO *//
 
   conteudo: {
     width: '90%',

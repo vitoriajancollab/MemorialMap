@@ -86,7 +86,32 @@ export default function MenuLateral({
               Encontre, lembre e homenageie.
             </Text>
           </View>
+           {/*INICIO */}
+           <Pressable  style={styles.opcaoMenu}
+            onPress={() => {
+                Animated.timing(menuAnim, {
+                toValue: -320,
+                duration: 300,
+               useNativeDriver: true,
+               }).start(() => {
+               onFechar();
+               router.replace({
+  pathname: '/',
+  params: {
+    reiniciar: String(Date.now()),
+  },
+});
+           });
+           }}
+            >
+            <Text style={styles.iconeOpcao}>
+                  🏠
+            </Text>
 
+            <Text style={styles.textoOpcao}>
+               Início
+            </Text>
+          </Pressable>
           {/* CONFIGURAÇÕES */}
           <Pressable
              style={styles.opcaoMenu}
