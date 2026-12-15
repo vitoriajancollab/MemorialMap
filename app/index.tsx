@@ -1,13 +1,6 @@
 
 import { router, useLocalSearchParams } from 'expo-router';
-import {
-  Animated,
-  ImageBackground,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Animated,ImageBackground,Pressable,StyleSheet,Text,View,} from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 
 export default function BoasVindas() {

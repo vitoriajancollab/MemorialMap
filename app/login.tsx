@@ -154,11 +154,12 @@ const styles = StyleSheet.create({
   },
 
   overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.25)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
+  flex: 1,
+  width: '100%',
+  backgroundColor: 'rgba(0, 0, 0, 0.25)',
+  justifyContent: 'center',
+  alignItems: 'center',
+  padding: 20,
   },
 
   card: {
