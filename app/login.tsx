@@ -151,8 +151,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     justifyContent: 'center',
-    overflow: 'hidden',
-    position: 'fixed',
   },
 
   overlay: {
@@ -170,8 +168,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.96)',
     borderRadius: 24,
     padding: 20,
-    alignItems: 'center',
-    justifyContent:'center',
 
     shadowColor: '#000',
     shadowOffset: {

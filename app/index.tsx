@@ -35,7 +35,7 @@ export default function BoasVindas() {
           useNativeDriver: true,
         }),
       ]).start();
-    }, 5000);
+    }, 4000);
 
     return () => clearTimeout(timer);
   }, [reiniciar, fadeAnim, slideAnim]);
