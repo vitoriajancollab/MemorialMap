@@ -142,8 +142,10 @@ export default function LoginAdmin() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#F2F5F9',
+   flex: 1,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
   },
 
   scrollConteudo: {
