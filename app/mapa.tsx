@@ -4,14 +4,7 @@ import MapView, { Marker } from 'react-native-maps';
 
 
 export default function Mapa() {
-  const {
-    latitude,
-    longitude,
-    nome,
-    cemiterio,
-    quadra,
-    lote,
-  } = useLocalSearchParams();
+  const { latitude,longitude,nome,cemiterio,quadra,lote,} = useLocalSearchParams();
 
   const paraNumero = (valor: unknown) => {
     if (valor === undefined || valor === null) return NaN;
