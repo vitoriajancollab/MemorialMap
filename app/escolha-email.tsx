@@ -111,7 +111,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.97)',
     borderRadius: 24,
     padding: 28,
+     alignItems: 'center',
     shadowColor: '#000',
+
     shadowOffset: {
       width: 0,
       height: 5,
