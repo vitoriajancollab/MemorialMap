@@ -91,6 +91,10 @@ export default function EscolhaEmail() {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    position: 'fixed',
   },
 
   overlay: {
