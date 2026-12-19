@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   },
 
   botaoMostrar: {
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
   },
 
   textoMostrar: {
