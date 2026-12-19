@@ -247,13 +247,14 @@ const styles = StyleSheet.create({
   },
 
   botaoMostrar: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
   },
 
   textoMostrar: {
     fontSize: 13,
     fontWeight: '600',
     color: '#4A6FA5',
+    padding: 12,
   },
 
   botaoEntrar: {
